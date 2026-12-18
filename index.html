@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKO PANEL & VPS GUE</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#FFF6E5;margin:0;padding:16px}
+  .wrap{max-width:560px;margin:auto}
+  .hero{background:#FFDE59;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:20px;margin-bottom:20px}
+  h1{margin:0;font-size:36px;text-transform:uppercase;line-height:1}
+  .badge{display:inline-block;background:#000;color:#fff;padding:6px 10px;font-weight:900;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:16px}
+  .card h3{margin:0 0 6px;text-transform:uppercase}
+  .harga{font-size:22px;font-weight:900;margin-top:8px}
+  .btn{background:#FF5757;color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:12px;font-weight:900;width:100%;cursor:pointer;transition:.08s;margin-top:12px}
+  .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #000}
+  .biru{background:#5271FF}.hijau{background:#00C853}.ungu{background:#9B5DE5}
+  .keranjang{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;padding:20px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">⚡ PROSES CEPAT • GARANSI FULL</span>
+    <h1>Toko Panel<br>& VPS Gue</h1>
+    <p>VPS NVMe lokasi Indonesia 🇮🇩 / Jerman 🇩🇪, root access. Panel Pterodactyl juga ready, tanya aja di WA.</p>
+  </div>
+
+  <div class="grid" id="produk"></div>
+
+  <div class="keranjang">
+    <h2 style="margin-top:0">🛒 KERANJANG</h2>
+    <div id="isi">Belum ada barang bang...</div>
+    <h3>Total: <span id="total">Rp0</span></h3>
+    <button class="btn hijau" onclick="checkout()">CHECKOUT VIA WHATSAPP</button>
+    <button class="btn biru" onclick="reset()">RESET KERANJANG</button>
+  </div>
+</div>
+
+<script>
+// ===== EDIT NOMOR WA LU DI SINI =====
+const NOMOR_WA = "6281234567890";
+// ===================================
+
+const PRODUK = [
+  {nama:"VPS 1GB", harga:26000, desc:"1 Core • RAM 1GB • NVMe • 🇮🇩/🇩🇪", warna:""},
+  {nama:"VPS 2GB", harga:37000, desc:"1 Core • RAM 2GB • NVMe • 🇮🇩/🇩🇪", warna:"biru"},
+  {nama:"VPS 4GB ⭐", harga:69000, desc:"2 Core • RAM 4GB • NVMe 60GB • 🇮🇩/🇩🇪", warna:"ungu"},
+  {nama:"VPS 8GB", harga:133000, desc:"4 Core • RAM 8GB • NVMe • 🇮🇩/🇩🇪", warna:"hijau"},
+  {nama:"VPS 16GB", harga:261000, desc:"8 Core • RAM 16GB • NVMe • 🇮🇩/🇩🇪", warna:""},
+];
+
+let keranjang = [];
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+
+document.getElementById("produk").innerHTML = PRODUK.map((p,i)=>`
+  <div class="card">
+    <h3>${p.nama}</h3>
+    <div>${p.desc}</div>
+    <div class="harga">${rp(p.harga)}<small>/bln</small></div>
+    <button class="btn ${p.warna}" onclick="tambah(${i})">+ KERANJANG</button>
+  </div>
+`).join("");
+
+function tambah(i){ keranjang.push(PRODUK[i]); render(); }
+function reset(){ keranjang=[]; render(); }
+
+function render(){
+  const total = keranjang.reduce((a,b)=>a+b.harga,0);
+  document.getElementById("isi").innerHTML =
+    keranjang.length ? keranjang.map(p=>`• ${p.nama} - ${rp(p.harga)}`).join("<br>") : "Belum ada barang bang...";
+  document.getElementById("total").innerText = rp(total);
+}
+
+function checkout(){
+  if(!keranjang.length) return alert("Keranjangnya masih kosong bang!");
+  const total = keranjang.reduce((a,b)=>a+b.harga,0);
+  const teks = "Halo bang, gue mau order:\n" +
+    keranjang.map(p=>`- ${p.nama} (${rp(p.harga)}/bln)`).join("\n") +
+    `\n\nTotal: ${rp(total)}\nLokasi: Indonesia / Jerman (pilih salah satu)`;
+  window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`);
+}
+</script>
+</body>
+</html>
